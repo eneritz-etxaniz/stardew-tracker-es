@@ -62,10 +62,11 @@ These rules apply to every change in this repository. Read them before starting 
 
 A web app that reads a Stardew Valley save file and shows the player's progress, with Spanish from day one.
 
-- Stack: Vite, React, TypeScript, react-i18next, Vitest, Playwright.
+- Stack: Next.js with static export, React, TypeScript, next-intl, Vitest, Playwright.
+- No server code: the app is exported as static files, so no API routes and no server-side rendering at request time.
 - Everything runs in the browser. The save file never leaves the user's computer.
 - Spanish is the default language. English is the second one.
 - Item and character names must match the Spanish version of the game. Source: the official Spanish wiki, es.stardewvalleywiki.com (CC BY-NC-SA 3.0, credit it). Do not copy files from the game itself.
 - Links to items go to the wiki in the user's language.
 - Inspired by Stardew Checkup by MouseyPounds (MIT). Do not copy its code. Credit it in the README and in the app footer.
-- Deploy: GitHub Pages.
+- Deploy: GitHub Pages, from the static export.

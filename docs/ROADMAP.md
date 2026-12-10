@@ -4,9 +4,9 @@ Tasks in order. Each one should fit in one pull request.
 
 ## Setup
 
-- [ ] Set up the project with Vite, React, TypeScript, ESLint, Prettier and Vitest
+- [ ] Set up the project with Next.js (static export), TypeScript, ESLint, Prettier and Vitest
 - [ ] Run lint and unit tests on every pull request with GitHub Actions
-- [ ] Add translations with react-i18next, Spanish by default and English as second language
+- [ ] Add translations with next-intl, Spanish by default and English as second language
 - [ ] Add the basic layout: header, footer with credits, main area
 - [ ] Write the README: what it is, how to run it, credits to Stardew Checkup and the wiki
 
@@ -17,6 +17,7 @@ Tasks in order. Each one should fit in one pull request.
 - [ ] Read the save file in the browser and show farm name, farmer name, money and play time
 - [ ] Show a clear message when the file is not a valid save file
 - [ ] Create a small made-up save file for tests, with no real player data
+- [ ] Set up Playwright with a first E2E test that uploads the sample save file
 
 ## Progress sections
 
@@ -32,7 +33,6 @@ Tasks in order. Each one should fit in one pull request.
 
 ## Quality and release
 
-- [ ] Set up Playwright with a first E2E test that uploads the sample save file
 - [ ] Run E2E tests in GitHub Actions before merging `pre` into `main`
 - [ ] Deploy `main` to GitHub Pages
 - [ ] Add a language switcher
