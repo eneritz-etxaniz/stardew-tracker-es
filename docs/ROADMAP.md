@@ -21,8 +21,7 @@ Tasks in order. Each one should fit in one pull request.
 
 ## How the results look
 
-- [ ] Each section shows a short summary and the goals still missing, with details that can be shown or hidden
-- [ ] Choose for all sections at once: summary and details, summary only, or hide
+- [ ] Each section shows how much is done and the goals still missing
 - [ ] Multiplayer saves: show each farmer separately and let the user turn each one on or off
 - [ ] Link every item, villager and achievement to the wiki in the user's language
 
