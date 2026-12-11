@@ -4,9 +4,9 @@ Tasks in order. Each one should fit in one pull request.
 
 ## Setup
 
-- [ ] Set up the project with Next.js (static export), TypeScript, ESLint, Prettier and Vitest
+- [ ] Set up the project with Vite, React, TypeScript, ESLint, Prettier and Vitest
 - [ ] Run lint and unit tests on every pull request with GitHub Actions
-- [ ] Add translations with next-intl, Spanish by default and English as second language
+- [ ] Add translations with react-i18next, Spanish by default and English as second language
 - [ ] Add the basic layout: header, footer with credits, main area
 - [ ] Write the README: what it is, how to run it, credits to Stardew Checkup and the wiki
 
