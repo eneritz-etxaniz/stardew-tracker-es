@@ -4,7 +4,7 @@ Tasks in order. Each one should fit in one pull request.
 
 ## Setup
 
-- [ ] Set up the project with Vite, React, TypeScript, ESLint, Prettier and Vitest
+- [x] Set up the project with Vite, React, TypeScript, ESLint, Prettier and Vitest
 - [ ] Run lint and unit tests on every pull request with GitHub Actions
 - [ ] Add translations with react-i18next, Spanish by default and English as second language
 - [ ] Add the basic layout: header, footer with credits, main area
