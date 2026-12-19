@@ -12,7 +12,7 @@ Tasks in order. Each one should fit in one pull request.
 
 ## Reading the save file
 
-- [ ] Document the save file format for game version 1.6 in `docs/save-format.md`
+- [x] Document the save file format for game version 1.6 in `docs/save-format.md`
 - [ ] Add the save file upload page with drag and drop
 - [ ] Read the save file in the browser and show farm name, farmer name, money and play time
 - [ ] Show a clear message when the file is not a valid save file
