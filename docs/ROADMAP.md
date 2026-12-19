@@ -8,7 +8,7 @@ Tasks in order. Each one should fit in one pull request.
 - [x] Run lint and unit tests on every pull request with GitHub Actions
 - [ ] Add translations with react-i18next, Spanish by default and English as second language
 - [ ] Add the basic layout: header, footer with credits, main area
-- [ ] Write the README: what it is, how to run it, credits to Stardew Checkup and the wiki
+- [x] Write the README: what it is, how to run it, credits to Stardew Checkup and the wiki
 
 ## Reading the save file
 
