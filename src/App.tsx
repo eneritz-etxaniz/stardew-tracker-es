@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Footer } from './features/layout/Footer.tsx'
 import { Header } from './features/layout/Header.tsx'
+import { PrivacyNote } from './features/save-file/PrivacyNote.tsx'
+import { SaveFileHelp } from './features/save-file/SaveFileHelp.tsx'
 import { SaveFileUpload } from './features/save-file/SaveFileUpload.tsx'
 
 function App() {
@@ -10,7 +12,11 @@ function App() {
     <div className="site">
       <Header />
       <main className="site-main">
-        <SaveFileUpload selectedFile={saveFile} onSelect={setSaveFile} />
+        <PrivacyNote />
+        <div className="upload-layout">
+          <SaveFileUpload selectedFile={saveFile} onSelect={setSaveFile} />
+          <SaveFileHelp />
+        </div>
       </main>
       <Footer />
     </div>

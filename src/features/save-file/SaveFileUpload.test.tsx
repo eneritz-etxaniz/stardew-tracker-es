@@ -10,14 +10,15 @@ describe('SaveFileUpload', () => {
     )
     expect(html).toContain('type="file"')
     expect(html).toContain('Arrastra aquí tu partida')
-    expect(html).not.toContain('role="status"')
+    expect(html).not.toContain('seed-tag')
   })
 
-  it('shows the name of the chosen file', () => {
+  it('shows the chosen file on a tag marked as ready', () => {
     const file = new File(['<SaveGame />'], 'Granja_123456789')
     const html = renderToStaticMarkup(
       <SaveFileUpload selectedFile={file} onSelect={() => {}} />,
     )
-    expect(html).toContain('Granja_123456789')
+    expect(html).toContain('Granja_<wbr/>123456789')
+    expect(html).toContain('Lista')
   })
 })

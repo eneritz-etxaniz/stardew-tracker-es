@@ -9,15 +9,19 @@ export const en: Translations = {
     title: 'Your save file',
     dropHere: 'Drop your save file here',
     orChoose: 'or click to choose the file',
-    chosen: 'Chosen save file:',
+    chosen: 'Chosen save file',
+    ready: 'Ready',
     stays: 'Your save file is read in your browser and never sent anywhere.',
-    whereTitle: 'Where is my save file?',
-    whereWindows:
+  },
+  help: {
+    title: 'Where is my save file?',
+    openFolder: 'Open the saves folder.',
+    openWindows:
       'On Windows, press Windows + R, type %AppData%\\StardewValley\\Saves and press Enter.',
-    whereMacLinux:
-      'On macOS and Linux, it is in ~/.config/StardewValley/Saves.',
-    whichFile:
-      'Open the folder of your farm and choose the file with the same name as the folder, with no extension.',
+    openMacLinux: 'On macOS and Linux, it is in ~/.config/StardewValley/Saves.',
+    openFarm: 'Open the folder of your farm.',
+    chooseFile:
+      'Choose the file with the same name as the folder, with no extension.',
   },
   footer: {
     inspiredBy: 'Inspired by',

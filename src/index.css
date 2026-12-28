@@ -1,11 +1,17 @@
 :root {
   --paper: #efead2;
+  --sheet: #faf7ea;
+  --card: #fffdf6;
+  --kraft: #d8bb8c;
   --rule: #c9d6de;
   --margin-line: #d97a84;
   --ink: #3b2a1e;
+  --red-ink: #8c3b45;
   --stamp: #2e6b45;
+  --pin: #b33a3a;
   --tape: rgb(236 214 120 / 0.6);
   --line: 2rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
 
   font-family: 'Alegreya Sans', 'Trebuchet MS', sans-serif;
   font-size: 1.2rem;
@@ -59,6 +65,24 @@ p {
   margin: 0 0 var(--line);
 }
 
+h2 {
+  margin: 0 0 var(--line);
+  font-family: 'IM Fell English', Georgia, serif;
+  font-weight: 400;
+  line-height: var(--line);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Page frame */
+
 .site {
   display: flex;
   flex-direction: column;
@@ -70,8 +94,10 @@ p {
 .site-footer {
   box-sizing: border-box;
   width: 100%;
-  max-width: 46rem;
-  padding: 0 1.5rem 0 4rem;
+  max-width: 72rem;
+  margin-inline: auto;
+  /* The left side never goes under the red margin line. */
+  padding-inline: max(3.75rem, var(--gutter)) var(--gutter);
 }
 
 .site-header {
@@ -80,23 +106,24 @@ p {
 
 .site-title {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
+  column-gap: 1rem;
 }
 
 .site-title h1 {
   margin: 0 0 var(--line);
   font-family: 'IM Fell English', Georgia, serif;
   font-weight: 400;
-  font-size: 3.4rem;
+  font-size: clamp(2rem, 7vw, 3.4rem);
   line-height: calc(var(--line) * 2);
   letter-spacing: -0.01em;
 }
 
 .leaf-stamp {
   flex: none;
-  width: 4.5rem;
-  height: 4.5rem;
+  width: clamp(2.75rem, 9vw, 4.5rem);
+  height: clamp(2.75rem, 9vw, 4.5rem);
   margin-bottom: var(--line);
   stroke: var(--stamp);
   fill: var(--stamp);
@@ -109,8 +136,7 @@ p {
 }
 
 .site-footer {
-  padding-top: var(--line);
-  padding-bottom: var(--line);
+  padding-block: var(--line);
   font-size: 1rem;
 }
 
@@ -118,59 +144,39 @@ p {
   margin: 0;
 }
 
-@media (max-width: 30rem) {
-  :root {
-    font-size: 1.1rem;
+/* Margin note */
+
+.margin-note {
+  max-width: 28rem;
+  color: var(--red-ink);
+  font-style: italic;
+  text-decoration: underline wavy rgb(140 59 69 / 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transform: rotate(-1.2deg);
+  transform-origin: left;
+}
+
+/* Upload area and help card side by side on wide screens */
+
+.upload-layout {
+  display: grid;
+  gap: calc(var(--line) * 1.5) clamp(1.5rem, 3vw, 3rem);
+  margin-bottom: calc(var(--line) * 2);
+}
+
+@media (min-width: 56rem) {
+  .upload-layout {
+    grid-template-columns: minmax(0, 1.7fr) minmax(17rem, 1fr);
+    align-items: start;
   }
-
-  .site-title h1 {
-    font-size: 2.5rem;
-  }
-
-  .leaf-stamp {
-    width: 3.5rem;
-    height: 3.5rem;
-  }
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.sheet {
-  position: relative;
-  margin: var(--line) 0 calc(var(--line) * 2);
-  padding: var(--line) 1.75rem;
-  background-color: #faf7ea;
-  border: 1px solid #ddd5bc;
-  /* The folded corner is cut out of the sheet and drawn again as a darker flap. */
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% calc(100% - 2.25rem),
-    calc(100% - 2.25rem) 100%,
-    0 100%
-  );
-  transform: rotate(-0.6deg);
-}
-
-.sheet::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 2.25rem;
-  height: 2.25rem;
-  background: linear-gradient(135deg, #e4dbbf 50%, transparent 50%);
-}
+/* Sheet stuck on the page with tape */
 
 .sheet-tape {
   position: relative;
+  min-width: 0;
 }
 
 .sheet-tape::before {
@@ -185,23 +191,46 @@ p {
   transform: translateX(-50%) rotate(2deg);
 }
 
+.sheet {
+  position: relative;
+  padding: var(--line) clamp(1rem, 4vw, 2rem);
+  background-color: var(--sheet);
+  border: 1px solid #ddd5bc;
+  /* The folded corner is cut out of the sheet and drawn again as a darker flap. */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 2rem),
+    calc(100% - 2rem) 100%,
+    0 100%
+  );
+  transform: rotate(-0.6deg);
+}
+
+.sheet::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 2rem;
+  height: 2rem;
+  background: linear-gradient(135deg, #e4dbbf 50%, transparent 50%);
+}
+
 .sheet h2 {
-  margin: 0 0 var(--line);
-  font-family: 'IM Fell English', Georgia, serif;
-  font-weight: 400;
   font-size: 2rem;
-  line-height: var(--line);
 }
 
 .drop-zone {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: var(--line);
-  padding: calc(var(--line) * 1.5) 1rem;
+  justify-content: center;
+  min-height: calc(var(--line) * 4);
+  padding: var(--line) 1rem;
   text-align: center;
   border: 2px dashed var(--ink);
-  border-radius: 0.4rem;
+  border-radius: 0.4rem 0.6rem 0.35rem 0.55rem;
   cursor: pointer;
 }
 
@@ -221,21 +250,191 @@ p {
   outline-offset: 3px;
 }
 
-.upload-chosen strong {
-  color: var(--stamp);
+/* Seed packet tag with the chosen file */
+
+.seed-tag {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1rem;
+  margin: calc(var(--line) * 1.25) 0 var(--line) 1.5rem;
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  transform: rotate(1.5deg);
 }
 
-details summary {
+.seed-tag::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      circle at 1.4rem 50%,
+      var(--sheet) 0 0.35rem,
+      #8a6a45 0.35rem 0.5rem,
+      transparent 0.5rem
+    ),
+    var(--kraft);
+  clip-path: polygon(1.25rem 0, 100% 0, 100% 100%, 1.25rem 100%, 0 50%);
+}
+
+.seed-tag::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 1.4rem;
+  width: 3.5rem;
+  height: 2px;
+  background-color: #8a6a45;
+  transform: rotate(205deg);
+  transform-origin: left;
+}
+
+.seed-tag-label {
+  grid-column: 1;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.seed-tag-name {
+  grid-column: 1;
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: clamp(1.2rem, 4vw, 1.5rem);
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+.seed-tag-stamp {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  padding: 0.1rem 0.6rem;
+  color: var(--stamp);
+  font-weight: 700;
+  border: 3px double var(--stamp);
+  border-radius: 0.3rem;
+  transform: rotate(-10deg);
+}
+
+/* Index card pinned to the page */
+
+.index-card {
+  position: relative;
+  min-width: 0;
+  padding: var(--line) 1.25rem;
+  background-color: var(--card);
+  border: 1px solid #e3dcc6;
+  transform: rotate(1.2deg);
+}
+
+.index-card h2 {
+  margin: 0 -1.25rem var(--line);
+  padding: 0 1.25rem 0.5rem;
+  font-size: 1.45rem;
+  border-bottom: 2px solid var(--margin-line);
+}
+
+.push-pin {
+  position: absolute;
+  top: -1.1rem;
+  left: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  transform: translateX(-50%);
+}
+
+.push-pin-head {
+  fill: var(--pin);
+}
+
+.push-pin-shine {
+  fill: rgb(255 255 255 / 0.55);
+}
+
+.push-pin-shadow {
+  fill: rgb(59 42 30 / 0.25);
+}
+
+.checklist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--line) - 1px),
+    var(--rule) calc(var(--line) - 1px),
+    var(--rule) var(--line)
+  );
+  background-position: 0 -0.45rem;
+}
+
+.checklist label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
   cursor: pointer;
-  color: var(--stamp);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
-details[open] summary {
-  margin-bottom: var(--line);
+.checkbox {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: 0.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 3px 6px 4px 5px;
 }
 
-details p {
-  margin-bottom: 0;
+.checkbox svg {
+  display: block;
+  width: 130%;
+  height: 130%;
+  margin: -25% 0 0 -5%;
+  fill: none;
+  stroke: var(--stamp);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  transition: stroke-dashoffset 0.25s ease-out;
+}
+
+.checklist input:checked + label svg {
+  stroke-dashoffset: 0;
+}
+
+.checklist input:focus-visible + label .checkbox {
+  outline: 3px solid var(--stamp);
+  outline-offset: 2px;
+}
+
+.checklist-detail {
+  margin: 0 0 0 1.95rem;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkbox svg {
+    transition: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  :root {
+    font-size: 1.1rem;
+  }
+
+  .seed-tag {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.5rem;
+  }
+
+  .seed-tag-stamp {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    transform: rotate(-6deg);
+  }
 }

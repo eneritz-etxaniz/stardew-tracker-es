@@ -1,6 +1,7 @@
 import { useId, useState, type ChangeEvent, type DragEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { pickFirstFile } from './pickFirstFile.ts'
+import { SeedTag } from './SeedTag.tsx'
 
 type SaveFileUploadProps = {
   selectedFile: File | null
@@ -13,6 +14,7 @@ export function SaveFileUpload({
 }: SaveFileUploadProps) {
   const { t } = useTranslation()
   const inputId = useId()
+  const titleId = `${inputId}-title`
   const [isDragging, setIsDragging] = useState(false)
 
   function handleFiles(files: FileList | null) {
@@ -39,9 +41,9 @@ export function SaveFileUpload({
   }
 
   return (
-    <section className="sheet-tape" aria-labelledby={`${inputId}-title`}>
+    <section className="sheet-tape" aria-labelledby={titleId}>
       <div className="sheet">
-        <h2 id={`${inputId}-title`}>{t('upload.title')}</h2>
+        <h2 id={titleId}>{t('upload.title')}</h2>
         <input
           id={inputId}
           className="visually-hidden"
@@ -56,20 +58,9 @@ export function SaveFileUpload({
           onDrop={handleDrop}
         >
           <span className="drop-zone-main">{t('upload.dropHere')}</span>
-          <span className="drop-zone-or">{t('upload.orChoose')}</span>
+          <span>{t('upload.orChoose')}</span>
         </label>
-        {selectedFile ? (
-          <p className="upload-chosen" role="status">
-            {t('upload.chosen')} <strong>{selectedFile.name}</strong>
-          </p>
-        ) : null}
-        <p>{t('upload.stays')}</p>
-        <details>
-          <summary>{t('upload.whereTitle')}</summary>
-          <p>{t('upload.whereWindows')}</p>
-          <p>{t('upload.whereMacLinux')}</p>
-          <p>{t('upload.whichFile')}</p>
-        </details>
+        {selectedFile ? <SeedTag fileName={selectedFile.name} /> : null}
       </div>
     </section>
   )

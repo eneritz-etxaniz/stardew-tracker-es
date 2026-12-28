@@ -8,14 +8,19 @@ export const es = {
     title: 'Tu partida',
     dropHere: 'Arrastra aquí tu partida',
     orChoose: 'o pulsa para elegir el archivo',
-    chosen: 'Partida elegida:',
+    chosen: 'Partida elegida',
+    ready: 'Lista',
     stays: 'Tu partida se lee en tu navegador y no se envía a ningún sitio.',
-    whereTitle: '¿Dónde está mi partida?',
-    whereWindows:
+  },
+  help: {
+    title: '¿Dónde está mi partida?',
+    openFolder: 'Abre la carpeta de partidas.',
+    openWindows:
       'En Windows, pulsa Windows + R, escribe %AppData%\\StardewValley\\Saves y pulsa Enter.',
-    whereMacLinux: 'En macOS y Linux, está en ~/.config/StardewValley/Saves.',
-    whichFile:
-      'Entra en la carpeta de tu granja y elige el archivo que se llama igual que la carpeta, sin extensión.',
+    openMacLinux: 'En macOS y Linux, está en ~/.config/StardewValley/Saves.',
+    openFarm: 'Entra en la carpeta de tu granja.',
+    chooseFile:
+      'Elige el archivo que se llama igual que la carpeta, sin extensión.',
   },
   footer: {
     inspiredBy: 'Inspirado en',
