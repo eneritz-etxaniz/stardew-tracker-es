@@ -132,3 +132,110 @@ p {
     height: 3.5rem;
   }
 }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sheet {
+  position: relative;
+  margin: var(--line) 0 calc(var(--line) * 2);
+  padding: var(--line) 1.75rem;
+  background-color: #faf7ea;
+  border: 1px solid #ddd5bc;
+  /* The folded corner is cut out of the sheet and drawn again as a darker flap. */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 2.25rem),
+    calc(100% - 2.25rem) 100%,
+    0 100%
+  );
+  transform: rotate(-0.6deg);
+}
+
+.sheet::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: linear-gradient(135deg, #e4dbbf 50%, transparent 50%);
+}
+
+.sheet-tape {
+  position: relative;
+}
+
+.sheet-tape::before {
+  content: '';
+  position: absolute;
+  top: -0.9rem;
+  left: 50%;
+  z-index: 1;
+  width: 7rem;
+  height: 1.6rem;
+  background-color: var(--tape);
+  transform: translateX(-50%) rotate(2deg);
+}
+
+.sheet h2 {
+  margin: 0 0 var(--line);
+  font-family: 'IM Fell English', Georgia, serif;
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: var(--line);
+}
+
+.drop-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--line);
+  padding: calc(var(--line) * 1.5) 1rem;
+  text-align: center;
+  border: 2px dashed var(--ink);
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.drop-zone-main {
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+.drop-zone.is-dragging {
+  border-style: solid;
+  border-color: var(--stamp);
+  background-color: rgb(46 107 69 / 0.08);
+}
+
+.visually-hidden:focus-visible + .drop-zone {
+  outline: 3px solid var(--stamp);
+  outline-offset: 3px;
+}
+
+.upload-chosen strong {
+  color: var(--stamp);
+}
+
+details summary {
+  cursor: pointer;
+  color: var(--stamp);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+details[open] summary {
+  margin-bottom: var(--line);
+}
+
+details p {
+  margin-bottom: 0;
+}
