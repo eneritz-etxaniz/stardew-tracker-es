@@ -58,6 +58,19 @@ These rules apply to every change in this repository. Read them before starting 
 - Unit tests for logic with Vitest.
 - Keep files and components small.
 
+## Look and feel
+
+The app looks like a farmer's field notebook. Keep this look in every new screen, and never fall back to plain default styles.
+
+- Ruled paper: soft blue rules, a red margin line on the left, and text that sits on the rules. The line height is one rule.
+- Colours, from `src/index.css`: paper `#efead2`, rules `#c9d6de`, margin line `#d97a84`, brown ink `#3b2a1e`, green stamp ink `#2e6b45`, yellow tape.
+- Titles in IM Fell English, the rest of the text in Alegreya Sans. Both are installed with `@fontsource`, never loaded from a CDN.
+- Content blocks are sheets of paper stuck on the page with a strip of tape, some with a folded corner.
+- Progress is shown with ink stamps and ticked boxes that look marked by hand.
+- Small drawings of leaves and seeds, drawn from scratch as SVG. Never use images or sprites from the game.
+- No generic card grids, no soft grey shadows, no gradients, no animations that start by themselves.
+- Readable first: good contrast, large text, short lines, visible keyboard focus.
+
 ## This project
 
 A web app that reads a Stardew Valley save file and shows the player's progress, with Spanish from day one.
