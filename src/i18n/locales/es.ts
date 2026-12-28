@@ -4,6 +4,24 @@ export const es = {
     description:
       'Mira tu progreso en Stardew Valley a partir de tu partida guardada.',
   },
+  upload: {
+    title: 'Tu partida',
+    dropHere: 'Arrastra aquí tu partida',
+    orChoose: 'o pulsa para elegir el archivo',
+    chosen: 'Partida elegida',
+    remove: 'Quitar',
+    stays: 'Tu partida se lee en tu navegador y no se envía a ningún sitio.',
+  },
+  help: {
+    title: '¿Dónde está mi partida?',
+    openFolder: 'Abre la carpeta de partidas.',
+    openWindows:
+      'En Windows, pulsa Windows + R, escribe %AppData%\\StardewValley\\Saves y pulsa Enter.',
+    openMacLinux: 'En macOS y Linux, está en ~/.config/StardewValley/Saves.',
+    openFarm: 'Entra en la carpeta de tu granja.',
+    chooseFile:
+      'Elige el archivo que se llama igual que la carpeta, sin extensión.',
+  },
   footer: {
     inspiredBy: 'Inspirado en',
     inspiredByAuthor: 'de MouseyPounds.',

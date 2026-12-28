@@ -5,6 +5,24 @@ export const en: Translations = {
     title: 'Stardew Tracker',
     description: 'See your Stardew Valley progress from your save file.',
   },
+  upload: {
+    title: 'Your save file',
+    dropHere: 'Drop your save file here',
+    orChoose: 'or click to choose the file',
+    chosen: 'Chosen save file',
+    remove: 'Remove',
+    stays: 'Your save file is read in your browser and never sent anywhere.',
+  },
+  help: {
+    title: 'Where is my save file?',
+    openFolder: 'Open the saves folder.',
+    openWindows:
+      'On Windows, press Windows + R, type %AppData%\\StardewValley\\Saves and press Enter.',
+    openMacLinux: 'On macOS and Linux, it is in ~/.config/StardewValley/Saves.',
+    openFarm: 'Open the folder of your farm.',
+    chooseFile:
+      'Choose the file with the same name as the folder, with no extension.',
+  },
   footer: {
     inspiredBy: 'Inspired by',
     inspiredByAuthor: 'by MouseyPounds.',
