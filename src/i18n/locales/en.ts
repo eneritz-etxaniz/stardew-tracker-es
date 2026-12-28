@@ -10,7 +10,7 @@ export const en: Translations = {
     dropHere: 'Drop your save file here',
     orChoose: 'or click to choose the file',
     chosen: 'Chosen save file',
-    ready: 'Ready',
+    remove: 'Remove',
     stays: 'Your save file is read in your browser and never sent anywhere.',
   },
   help: {

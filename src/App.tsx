@@ -14,7 +14,11 @@ function App() {
       <main className="site-main">
         <PrivacyNote />
         <div className="upload-layout">
-          <SaveFileUpload selectedFile={saveFile} onSelect={setSaveFile} />
+          <SaveFileUpload
+            selectedFile={saveFile}
+            onSelect={setSaveFile}
+            onRemove={() => setSaveFile(null)}
+          />
           <SaveFileHelp />
         </div>
       </main>

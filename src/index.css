@@ -168,7 +168,15 @@ h2 {
 @media (min-width: 56rem) {
   .upload-layout {
     grid-template-columns: minmax(0, 1.7fr) minmax(17rem, 1fr);
-    align-items: start;
+  }
+
+  .sheet-tape,
+  .sheet {
+    height: 100%;
+  }
+
+  .sheet {
+    box-sizing: border-box;
   }
 }
 
@@ -306,15 +314,27 @@ h2 {
   overflow-wrap: break-word;
 }
 
-.seed-tag-stamp {
+.seed-tag-remove {
   grid-column: 2;
   grid-row: 1 / span 2;
-  padding: 0.1rem 0.6rem;
-  color: var(--stamp);
-  font-weight: 700;
-  border: 3px double var(--stamp);
-  border-radius: 0.3rem;
-  transform: rotate(-10deg);
+  padding: 0.2rem 0.8rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background-color: var(--sheet);
+  border: 2px solid var(--ink);
+  border-radius: 0.3rem 0.5rem 0.35rem 0.45rem;
+  cursor: pointer;
+}
+
+.seed-tag-remove:hover {
+  color: var(--red-ink);
+  border-color: var(--red-ink);
+}
+
+.seed-tag-remove:focus-visible {
+  outline: 3px solid var(--stamp);
+  outline-offset: 2px;
 }
 
 /* Index card pinned to the page */
@@ -370,55 +390,32 @@ h2 {
   background-position: 0 -0.45rem;
 }
 
-.checklist label {
+.checklist {
+  counter-reset: step;
+}
+
+.checklist li {
+  counter-increment: step;
+}
+
+.checklist-step {
   display: flex;
   gap: 0.6rem;
-  align-items: flex-start;
-  cursor: pointer;
+  margin: 0;
 }
 
-.checkbox {
+.checklist-step::before {
+  content: counter(step) '.';
   flex: none;
   width: 1.35rem;
-  height: 1.35rem;
-  margin-top: 0.25rem;
-  border: 2px solid var(--ink);
-  border-radius: 3px 6px 4px 5px;
-}
-
-.checkbox svg {
-  display: block;
-  width: 130%;
-  height: 130%;
-  margin: -25% 0 0 -5%;
-  fill: none;
-  stroke: var(--stamp);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 30;
-  stroke-dashoffset: 30;
-  transition: stroke-dashoffset 0.25s ease-out;
-}
-
-.checklist input:checked + label svg {
-  stroke-dashoffset: 0;
-}
-
-.checklist input:focus-visible + label .checkbox {
-  outline: 3px solid var(--stamp);
-  outline-offset: 2px;
+  font-family: 'IM Fell English', Georgia, serif;
+  color: var(--stamp);
 }
 
 .checklist-detail {
   margin: 0 0 0 1.95rem;
   font-size: 1rem;
   overflow-wrap: anywhere;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .checkbox svg {
-    transition: none;
-  }
 }
 
 @media (max-width: 30rem) {
@@ -431,10 +428,9 @@ h2 {
     row-gap: 0.5rem;
   }
 
-  .seed-tag-stamp {
+  .seed-tag-remove {
     grid-column: 1;
     grid-row: auto;
     justify-self: start;
-    transform: rotate(-6deg);
   }
 }

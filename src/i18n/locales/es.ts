@@ -9,7 +9,7 @@ export const es = {
     dropHere: 'Arrastra aquí tu partida',
     orChoose: 'o pulsa para elegir el archivo',
     chosen: 'Partida elegida',
-    ready: 'Lista',
+    remove: 'Quitar',
     stays: 'Tu partida se lee en tu navegador y no se envía a ningún sitio.',
   },
   help: {

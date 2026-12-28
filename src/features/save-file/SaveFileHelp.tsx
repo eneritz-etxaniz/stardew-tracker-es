@@ -21,19 +21,7 @@ export function SaveFileHelp() {
       <ol className="checklist">
         {steps.map((step) => (
           <li key={step.key}>
-            <input
-              id={`${id}-${step.key}`}
-              type="checkbox"
-              className="visually-hidden"
-            />
-            <label htmlFor={`${id}-${step.key}`}>
-              <span className="checkbox" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="M4 13 C7 15 8 17 10 20 C13 12 16 8 21 4" />
-                </svg>
-              </span>
-              <span>{t(`help.${step.key}`)}</span>
-            </label>
+            <p className="checklist-step">{t(`help.${step.key}`)}</p>
             {step.details.map((detail) => (
               <p key={detail} className="checklist-detail">
                 {detail}

@@ -3,9 +3,10 @@ import { useTranslation } from 'react-i18next'
 
 type SeedTagProps = {
   fileName: string
+  onRemove: () => void
 }
 
-export function SeedTag({ fileName }: SeedTagProps) {
+export function SeedTag({ fileName, onRemove }: SeedTagProps) {
   const { t } = useTranslation()
 
   return (
@@ -24,7 +25,9 @@ export function SeedTag({ fileName }: SeedTagProps) {
           </Fragment>
         ))}
       </span>
-      <span className="seed-tag-stamp">{t('upload.ready')}</span>
+      <button type="button" className="seed-tag-remove" onClick={onRemove}>
+        {t('upload.remove')}
+      </button>
     </div>
   )
 }

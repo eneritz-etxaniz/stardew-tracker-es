@@ -6,8 +6,9 @@ import { SaveFileHelp } from './SaveFileHelp.tsx'
 describe('SaveFileHelp', () => {
   const html = renderToStaticMarkup(<SaveFileHelp />)
 
-  it('lists the three steps as boxes to tick', () => {
-    expect(html.match(/type="checkbox"/g)).toHaveLength(3)
+  it('lists the three steps in order', () => {
+    expect(html.match(/<li>/g)).toHaveLength(3)
+    expect(html).not.toContain('type="checkbox"')
     expect(html).toContain('Entra en la carpeta de tu granja.')
   })
 
