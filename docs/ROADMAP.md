@@ -14,7 +14,7 @@ Tasks in order. Each one should fit in one pull request.
 
 - [x] Document the save file format for game version 1.6 in `docs/save-format.md`
 - [x] Add the save file upload page with drag and drop
-- [ ] Read the save file in the browser and show farm name, farmer name, money and play time
+- [x] Read the save file in the browser and show farm name, farmer name, money and play time
 - [ ] Show a clear message when the file is not a valid save file
 - [ ] Create a small made-up save file for tests, with no real player data
 - [ ] Set up Playwright with a first E2E test that uploads the sample save file

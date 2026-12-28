@@ -12,6 +12,14 @@ export const es = {
     remove: 'Quitar',
     stays: 'Tu partida se lee en tu navegador y no se envía a ningún sitio.',
   },
+  summary: {
+    farm: 'Granja {{name}}',
+    farmer: 'Nombre',
+    money: 'Dinero',
+    moneyValue: '{{amount}} g',
+    playTime: 'Tiempo de juego',
+    playTimeValue: '{{hours}} h {{minutes}} min',
+  },
   help: {
     title: '¿Dónde está mi partida?',
     openFolder: 'Abre la carpeta de partidas.',

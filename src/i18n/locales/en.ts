@@ -13,6 +13,14 @@ export const en: Translations = {
     remove: 'Remove',
     stays: 'Your save file is read in your browser and never sent anywhere.',
   },
+  summary: {
+    farm: '{{name}} Farm',
+    farmer: 'Name',
+    money: 'Money',
+    moneyValue: '{{amount}}g',
+    playTime: 'Play time',
+    playTimeValue: '{{hours}} h {{minutes}} min',
+  },
   help: {
     title: 'Where is my save file?',
     openFolder: 'Open the saves folder.',

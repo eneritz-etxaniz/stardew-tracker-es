@@ -337,6 +337,54 @@ h2 {
   outline-offset: 2px;
 }
 
+/* Farm summary written like a ledger */
+
+.farm-summary {
+  max-width: 40rem;
+  margin-bottom: calc(var(--line) * 2);
+}
+
+.farm-summary::before {
+  left: 2.5rem;
+  transform: rotate(-3deg);
+}
+
+.farm-summary .sheet {
+  transform: rotate(0.4deg);
+}
+
+.ledger {
+  margin: 0;
+}
+
+.ledger-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.ledger-row::after {
+  content: '';
+  order: 1;
+  flex: 1;
+  min-width: 0.75rem;
+  border-bottom: 2px dotted rgb(59 42 30 / 0.45);
+}
+
+.ledger dt {
+  order: 0;
+  white-space: nowrap;
+}
+
+.ledger dd {
+  order: 2;
+  margin: 0;
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: 1.35rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
 /* Index card pinned to the page */
 
 .index-card {
