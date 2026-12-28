@@ -1,22 +1,62 @@
 :root {
-  font-family: system-ui, sans-serif;
-  font-size: 1.125rem;
-  line-height: 1.6;
-  color: #1f2933;
-  background-color: #fdfbf6;
+  --paper: #efead2;
+  --rule: #c9d6de;
+  --margin-line: #d97a84;
+  --ink: #3b2a1e;
+  --stamp: #2e6b45;
+  --tape: rgb(236 214 120 / 0.6);
+  --line: 2rem;
+
+  font-family: 'Alegreya Sans', 'Trebuchet MS', sans-serif;
+  font-size: 1.2rem;
+  line-height: var(--line);
+  color: var(--ink);
+  background-color: var(--paper);
 }
 
 body {
   margin: 0;
+  /* The rules match the line height, so text sits on them like in a notebook. */
+  background-image:
+    linear-gradient(
+      to right,
+      transparent 2.6rem,
+      var(--margin-line) 2.6rem,
+      var(--margin-line) calc(2.6rem + 2px),
+      transparent calc(2.6rem + 2px)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--line) - 1px),
+      var(--rule) calc(var(--line) - 1px),
+      var(--rule) var(--line)
+    );
+  /* Moves the rules up so each one sits right under the letters. */
+  background-position:
+    0 0,
+    0 -0.45rem;
+  background-attachment: local;
 }
 
 a {
-  color: #1d5e2f;
+  color: var(--stamp);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-style: wavy;
 }
 
 a:focus-visible {
-  outline: 3px solid #1d5e2f;
-  outline-offset: 2px;
+  outline: 3px solid var(--stamp);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+p {
+  margin: 0 0 var(--line);
 }
 
 .site {
@@ -30,9 +70,38 @@ a:focus-visible {
 .site-footer {
   box-sizing: border-box;
   width: 100%;
-  max-width: 48rem;
-  margin: 0 auto;
-  padding: 1.5rem;
+  max-width: 46rem;
+  padding: 0 1.5rem 0 4rem;
+}
+
+.site-header {
+  padding-top: calc(var(--line) * 2);
+}
+
+.site-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.site-title h1 {
+  margin: 0 0 var(--line);
+  font-family: 'IM Fell English', Georgia, serif;
+  font-weight: 400;
+  font-size: 3.4rem;
+  line-height: calc(var(--line) * 2);
+  letter-spacing: -0.01em;
+}
+
+.leaf-stamp {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: var(--line);
+  stroke: var(--stamp);
+  fill: var(--stamp);
+  opacity: 0.8;
+  transform: rotate(-12deg);
 }
 
 .site-main {
@@ -40,10 +109,26 @@ a:focus-visible {
 }
 
 .site-footer {
+  padding-top: var(--line);
+  padding-bottom: var(--line);
   font-size: 1rem;
-  border-top: 1px solid #d9d4c7;
 }
 
 .site-footer p {
-  margin: 0.25rem 0;
+  margin: 0;
+}
+
+@media (max-width: 30rem) {
+  :root {
+    font-size: 1.1rem;
+  }
+
+  .site-title h1 {
+    font-size: 2.5rem;
+  }
+
+  .leaf-stamp {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
 }
