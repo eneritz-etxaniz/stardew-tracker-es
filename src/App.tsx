@@ -1,13 +1,13 @@
-import { useTranslation } from 'react-i18next'
+import { Footer } from './features/layout/Footer.tsx'
+import { Header } from './features/layout/Header.tsx'
 
 function App() {
-  const { t } = useTranslation()
-
   return (
-    <main>
-      <h1>{t('app.title')}</h1>
-      <p>{t('app.description')}</p>
-    </main>
+    <div className="site">
+      <Header />
+      <main className="site-main" />
+      <Footer />
+    </div>
   )
 }
 

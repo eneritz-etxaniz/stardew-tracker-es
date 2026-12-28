@@ -1,0 +1,49 @@
+:root {
+  font-family: system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: #1f2933;
+  background-color: #fdfbf6;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: #1d5e2f;
+}
+
+a:focus-visible {
+  outline: 3px solid #1d5e2f;
+  outline-offset: 2px;
+}
+
+.site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.site-header,
+.site-main,
+.site-footer {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.site-main {
+  flex: 1;
+}
+
+.site-footer {
+  font-size: 1rem;
+  border-top: 1px solid #d9d4c7;
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}
